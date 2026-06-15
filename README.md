@@ -117,6 +117,54 @@ cd ../web     && npm install && npm run dev
   (1%, hard-capped at 5%).
 - Not formally third-party audited — ship behind a conservative deposit cap.
 
+---
+
+## Smart Accounts Kit Usage
+
+cache.'s keeper and seller **are** MetaMask Smart Accounts (Hybrid DeleGators). Authority is granted via **ERC-7715 advanced permissions** and scoped **ERC-7710 delegations** (compound-only, time-boxed), redeemed gaslessly by the 1Shot relayer.
+
+### Advanced Permissions (ERC-7715)
+- Request — keeper grant: [scripts/grant-keeper-permission.ts](https://github.com/gussulliman/cache-protocol/blob/main/scripts/grant-keeper-permission.ts)
+- Request — seller grant: [scripts/grant-seller-permission.ts](https://github.com/gussulliman/cache-protocol/blob/main/scripts/grant-seller-permission.ts)
+- Redeem — carried as the Smart Account in the relayed user op: [scripts/relay-harvest.ts#L183-L204](https://github.com/gussulliman/cache-protocol/blob/main/scripts/relay-harvest.ts#L183-L204), submitted via [scripts/lib/oneshot.ts](https://github.com/gussulliman/cache-protocol/blob/main/scripts/lib/oneshot.ts)
+
+### Delegations (ERC-7710)
+- Create — scoped keeper+fee delegation (targets `{vault, USDC}`, methods `{harvest, transfer}`, `TimestampEnforcer` expiry): [`createKeeperFeeDelegation` — scripts/lib/smart-account.ts#L288](https://github.com/gussulliman/cache-protocol/blob/main/scripts/lib/smart-account.ts#L288)
+- Sign — signed by the Smart Account: [scripts/sign-permission.ts](https://github.com/gussulliman/cache-protocol/blob/main/scripts/sign-permission.ts) · [`buildSignedPermissionContext` — scripts/relay-harvest.ts#L243](https://github.com/gussulliman/cache-protocol/blob/main/scripts/relay-harvest.ts#L243)
+- Redeem — the 1Shot relayer redeems the delegation through MetaMask's DelegationManager: [scripts/relay-harvest.ts#L357](https://github.com/gussulliman/cache-protocol/blob/main/scripts/relay-harvest.ts#L357). Settled on Base: [`0x37e1…77a45`](https://basescan.org/tx/0x37e1261de49461f85bc6e31a13170fced311021ae14e0be12c6ae25cf5e77a45)
+
+### Redelegation
+Not used — delegations are single-hop (Smart Account → 1Shot session key), redeemed directly by the relayer.
+
+### x402
+Not used — cache. is a vault layer, not an agent-to-agent payment flow.
+
+## 1Shot API Usage
+
+Keeper/seller actions are relayed through 1Shot's **permissionless** relayer (`relayer.1shotapi.com`), with gas paid in USDC **in-band** (a USDC fee transfer bundled into the same user op, run as the Smart Account).
+- 1Shot client — estimate / submit / status: [scripts/lib/oneshot.ts](https://github.com/gussulliman/cache-protocol/blob/main/scripts/lib/oneshot.ts)
+- Relayed gasless harvest — build, sign, estimate, submit: [scripts/relay-harvest.ts](https://github.com/gussulliman/cache-protocol/blob/main/scripts/relay-harvest.ts)
+- Proof — real settled tx, gas paid in USDC: [basescan.org/tx/0x37e1…77a45](https://basescan.org/tx/0x37e1261de49461f85bc6e31a13170fced311021ae14e0be12c6ae25cf5e77a45)
+
+## Venice AI Usage
+
+The vault's entire yield is real, resold Venice inference; depositors self-consume their share through an OpenAI-compatible proxy.
+- OpenAI-compatible `/chat/completions` forwarder to Venice: [proxy/src/lib/venice.ts](https://github.com/gussulliman/cache-protocol/blob/main/proxy/src/lib/venice.ts)
+- Programmatic Venice API-key generation (ERC-1271 from the vault account): [scripts/generate-venice-key.ts](https://github.com/gussulliman/cache-protocol/blob/main/scripts/generate-venice-key.ts)
+- `/inference` console — SIWE → key → use from any OpenAI client: [web/app/inference/InferenceClient.tsx](https://github.com/gussulliman/cache-protocol/blob/main/web/app/inference/InferenceClient.tsx)
+- Listing Venice models on the marketplace (seller): [scripts/register-seller.ts](https://github.com/gussulliman/cache-protocol/blob/main/scripts/register-seller.ts)
+
+## Feedback
+
+Building cache. end-to-end on all three SDKs surfaced concrete, constructive feedback:
+- **MetaMask Smart Accounts** — the scoped ERC-7710 delegation model is the right primitive for a bounded autonomous agent (we lock the keeper to `{vault, USDC}` × `{harvest, transfer}` + a `TimestampEnforcer`). Sharp edge worth documenting: smart-account signatures are non-deterministic, which silently breaks sign-to-derive schemes — it broke our browser keystore for smart-account wallets, so we special-case them.
+- **1Shot** — gasless execution with the fee paid in USDC is a great agent-UX primitive. The non-obvious part: the public relayer must be paid **in-band** (a `USDC.transfer` bundled with the action, run as the Smart Account) — a first-class doc/example would help. Minor: the estimate rejects a simulated fee below the per-token chain minimum ($0.01 USDC) with "Mock payment must be at least the chain minimum fee", and the estimate's `gasUsed` returns as an object that doesn't stringify (`[object Object]`).
+- **Venice** — DIEM → ~$1/day credit + an OpenAI-compatible API made the proxy a drop-in. More docs on headless / contract-account key generation (sVVV gate + ERC-1271 auth) would help vault/agent builders; we also hit a 25-model cap when advertising the ~90-model text catalogue.
+
+## Social Media
+
+- Launch thread (X): _add your post URL here_
+
 ## Honest guardrails
 
 No guaranteed yield — returns reflect real inference demand less costs. No token
