@@ -1,0 +1,21 @@
+/* cache. docs site — minimal brand overrides */
+:root {
+    --ifm-color-primary: #f59e0b;
+    --ifm-color-primary-dark: #d97706;
+    --ifm-color-primary-darker: #b45309;
+    --ifm-color-primary-darkest: #92400e;
+    --ifm-color-primary-light: #fbbf24;
+    --ifm-color-primary-lighter: #fcd34d;
+    --ifm-color-primary-lightest: #fde68a;
+    --ifm-code-font-size: 95%;
+    --ifm-font-family-base: "Inter", system-ui, -apple-system, sans-serif;
+    --ifm-background-color: #0f0f0f;
+    --ifm-background-surface-color: #1a1a1a;
+    --ifm-color-content: #e5e5e5;
+}
+
+[data-theme="dark"] {
+    --ifm-background-color: #0f0f0f;
+    --ifm-background-surface-color: #1a1a1a;
+    --ifm-navbar-background-color: #0f0f0f;
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="64" viewBox="0 0 240 64" fill="none" role="img" aria-label="cache.">
+  <!--
+    cache. wordmark. Lowercase, with the brand's amber period (#F5B544).
+    Transparent background so it drops onto the near-black UI surface. Rendered
+    as text with a condensed display stack (matches the Bebas Neue wordmark on
+    the site, with web-safe fallbacks for standalone/social contexts).
+  -->
+  <text x="0" y="48"
+        font-family="'Bebas Neue', 'Oswald', 'Haettenschweiler', 'Arial Narrow', Impact, sans-serif"
+        font-size="56" font-weight="400" letter-spacing="2"
+        fill="#F5F5F4">cache<tspan fill="#F5B544">.</tspan></text>
+</svg>

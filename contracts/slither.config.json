@@ -1,0 +1,10 @@
+{
+  "filter_paths": "lib/|src/external/",
+  "solc_remaps": [
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+    "forge-std/=lib/forge-std/src/"
+  ],
+  "solc_args": "--evm-version cancun",
+  "exclude_informational": false,
+  "exclude_low": false
+}

@@ -1,0 +1,19 @@
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Local ledger databases (sqlite)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+data/
+
+# Build / logs
+dist/
+*.log

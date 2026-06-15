@@ -1,0 +1,48 @@
+{
+  "name": "surplusdiem-scripts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "register-seller": "tsx register-seller.ts",
+    "register-carpe-diem": "tsx register-carpe-diem.ts",
+    "register-antseed": "tsx register-antseed.ts",
+    "harvest": "tsx harvest.ts",
+    "pricer": "tsx pricer.ts",
+    "monitor-batches": "tsx monitor-batches.ts",
+    "advance-batches": "tsx advance-batches.ts",
+    "monitor-settlements": "tsx monitor-settlements.ts",
+    "surplus-earnings": "tsx surplus-earnings.ts",
+    "generate-venice-key": "tsx generate-venice-key.ts",
+    "venice-status": "tsx venice-status.ts",
+    "venice-smoketest": "tsx venice-inference-smoketest.ts",
+    "revoke-seller-keys": "tsx revoke-seller-keys.ts",
+    "deploy-keeper-smart-account": "tsx deploy-keeper-smart-account.ts",
+    "grant-keeper-permission": "tsx grant-keeper-permission.ts",
+    "grant-seller-permission": "tsx grant-seller-permission.ts",
+    "sign-permission": "tsx sign-permission.ts",
+    "verify-grants": "tsx verify-grants.ts",
+    "safe-tx-builder": "tsx safe-tx-builder.ts",
+    "relay-harvest": "tsx relay-harvest.ts",
+    "relay-settle": "tsx relay-settle.ts",
+    "webhook-oneshot": "tsx webhook-oneshot.ts",
+    "start": "tsx cron.ts",
+    "test": "node --test --import tsx/esm pricer.test.ts antseed.test.ts smart-account.test.ts sign-permission.test.ts oneshot.test.ts safe-tx-builder.test.ts advance-batches.test.ts stats.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.0",
+    "@metamask/smart-accounts-kit": "^1.5.0",
+    "dotenv": "^16.4.5",
+    "hono": "^4.6.0",
+    "node-cron": "^4.2.1",
+    "permissionless": "^0.2.0",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "@types/node-cron": "^3.0.11",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0"
+  }
+}

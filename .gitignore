@@ -1,0 +1,41 @@
+# macOS
+.DS_Store
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+secrets/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Husky — the active hooks are generated on `npm install` (prepare) from
+# tools/git-hooks/. The .husky/_ runtime is self-ignored by Husky; the
+# top-level generated hook is ignored here (source of truth lives in tools/).
+.husky/
+
+
+# Foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/lib/
+
+# Stats feed working data (written by pricer ticks, served by the cron's
+# stats server — runtime state, never source)
+scripts/.stats/
+
+# Editor
+.vscode/
+.idea/
+
+# Local tooling config (Claude Code session data, Vercel CLI link)
+.claude/
+.vercel/
+
+# Logs
+*.log

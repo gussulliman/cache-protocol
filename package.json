@@ -1,0 +1,12 @@
+{
+  "name": "cache-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Root workspace — holds shared dev tooling (Husky git hooks) only. The real workspaces live in contracts/, scripts/, and web/.",
+  "scripts": {
+    "prepare": "husky && node tools/git-hooks/install.js"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7"
+  }
+}

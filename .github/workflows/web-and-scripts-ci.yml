@@ -1,0 +1,65 @@
+name: web-and-scripts-ci
+
+# Typecheck the off-chain scripts and lint+build the web app on any PR that
+# touches either workspace. No secrets required — the web build runs with
+# public defaults (the app reads NEXT_PUBLIC_* at runtime, not build time).
+on:
+  pull_request:
+    paths:
+      - "web/**"
+      - "scripts/**"
+      - ".github/workflows/web-and-scripts-ci.yml"
+
+concurrency:
+  group: web-and-scripts-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scripts-typecheck:
+    name: scripts typecheck
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: scripts
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+  web-build:
+    name: web lint + build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build

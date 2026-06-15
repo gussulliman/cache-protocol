@@ -1,0 +1,66 @@
+name: contracts-test
+
+# Runs the Foundry test suite on any PR that touches the contracts workspace.
+# The suite includes fork tests against Base mainnet, so it needs a Base RPC
+# URL provided as the `BASE_RPC_URL` repository secret.
+on:
+  pull_request:
+    paths:
+      - "contracts/**"
+      - ".github/workflows/contracts-test.yml"
+
+# Cancel superseded runs on the same PR branch.
+concurrency:
+  group: contracts-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  forge-test:
+    name: forge test (fork)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+
+      # Dependencies are vendored locally but git-ignored (no submodules), so
+      # CI installs them fresh, pinned to the versions the contracts compile
+      # against. Cached on the lockfile-equivalent (this workflow file) so
+      # repeat runs skip the clone.
+      - name: Cache forge dependencies
+        id: cache-lib
+        uses: actions/cache@v4
+        with:
+          path: contracts/lib
+          key: forge-lib-${{ runner.os }}-oz5.6.1-${{ hashFiles('.github/workflows/contracts-test.yml') }}
+
+      - name: Install forge dependencies
+        if: steps.cache-lib.outputs.cache-hit != 'true'
+        run: |
+          forge install foundry-rs/forge-std
+          forge install OpenZeppelin/openzeppelin-contracts@v5.6.1
+
+      - name: Cache forge build artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            contracts/cache
+            contracts/out
+          key: forge-build-${{ runner.os }}-${{ hashFiles('contracts/src/**/*.sol', 'contracts/test/**/*.sol', 'contracts/foundry.toml') }}
+          restore-keys: |
+            forge-build-${{ runner.os }}-
+
+      - name: Build
+        run: forge build --sizes
+
+      - name: Run tests
+        env:
+          BASE_RPC_URL: ${{ secrets.BASE_RPC_URL }}
+        run: forge test -vvv

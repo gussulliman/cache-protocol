@@ -1,0 +1,33 @@
+{
+  "name": "cache-proxy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "cache. HYBRID proxy — meters Venice AI inference against on-chain vDIEM deposits. Each depositor's daily quota = (their vDIEM share) × (vault daily allowance). SIWE-authenticated provisioning, sqlite ledger, weekly Merkle roots of usage for on-chain settlement.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "build": "tsc",
+    "test": "node --test --import tsx/esm src/test/auth.test.ts src/test/completions.test.ts src/test/ledger.test.ts src/test/merkle.test.ts src/test/models.test.ts src/test/quota.test.ts src/test/setup.test.ts",
+    "typecheck": "tsc --noEmit",
+    "merkle-publish": "tsx src/bin/merkle-publish.ts"
+  },
+  "dependencies": {
+    "hono": "^4.6.0",
+    "@hono/node-server": "^1.13.0",
+    "better-sqlite3": "^12.0.0",
+    "viem": "^2.21.0",
+    "siwe": "^2.3.0",
+    "merkletreejs": "^0.3.11",
+    "tsx": "^4.19.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "@types/better-sqlite3": "^7.6.0",
+    "typescript": "^5.5.0"
+  }
+}

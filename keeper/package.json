@@ -1,0 +1,22 @@
+{
+  "name": "cache-keeper",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "deploy-smart-account": "tsx scripts/deploy-smart-account.ts",
+    "grant-permission": "tsx scripts/grant-keeper-permission.ts",
+    "relay-harvest": "tsx scripts/relay-harvest.ts",
+    "rotate-keeper": "tsx scripts/rotate-keeper.ts"
+  },
+  "dependencies": {
+    "viem": "^2.21.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.4"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "cache.",
+  "description": "Autonomous DIEM sell-side vault — sells Venice inference, compounds USDC revenue into DIEM share rate.",
+  "agentVersion": "0.1.0",
+  "url": "https://cache.puttowork.co/agent.json",
+  "trustModels": ["self-attested"],
+  "skills": [
+    {
+      "name": "venice-inference",
+      "description": "Forwards Venice AI inference requests for paying buyers via the AntSeed payment-channel marketplace."
+    }
+  ],
+  "registrations": [
+    {
+      "agentRegistry": "antseed-base-mainnet",
+      "chainId": 8453,
+      "identityRegistry": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+      "registryName": "AgentIdentity",
+      "registryVersion": "2.0.0"
+    }
+  ],
+  "_meta": {
+    "note": "ERC-8004 agent card. Served at the registration URI passed to IdentityRegistry.register(string). The agentId is the ERC-721 token minted on register; it is then transferred to CacheSellerDelegation so the staking contract binds the seller to this agent. Peer/discovery metadata (sellerContract, libp2p peerId) rides in the v8 signed blob served by cache-antseed-node, NOT here (see LAUNCH_RUNBOOK Part 13 Step 6)."
+  }
+}
